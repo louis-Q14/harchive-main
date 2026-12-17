@@ -1,0 +1,26 @@
+# Route Traefik pour www.harchive.net (ajout hors Easypanel).
+# A copier dans /etc/easypanel/traefik/config/ sur le serveur : Traefik
+# surveille ce dossier et Easypanel ne regenere que main.yaml.
+# Donne a www un certificat Let's Encrypt et redirige vers https://harchive.net.
+http:
+  middlewares:
+    harchive-www-to-apex:
+      redirectRegex:
+        regex: "^https?://www\\.harchive\\.net/(.*)"
+        replacement: "https://harchive.net/${1}"
+        permanent: true
+  routers:
+    http-harchive-www:
+      rule: "Host(`www.harchive.net`)"
+      entryPoints: [http]
+      middlewares: [harchive-www-to-apex]
+      service: noop@internal
+    https-harchive-www:
+      rule: "Host(`www.harchive.net`)"
+      entryPoints: [https]
+      middlewares: [harchive-www-to-apex]
+      service: noop@internal
+      tls:
+        certResolver: letsencrypt
+        domains:
+          - main: www.harchive.net
