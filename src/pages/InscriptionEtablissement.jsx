@@ -14,7 +14,7 @@ export default function InscriptionEtablissement() {
     background: "#3a3a3a",
     borderRadius: 16,
     boxShadow: "0 2px 12px rgba(0,0,0,0.3)",
-    maxWidth: 794, // largeur A4 (210 mm à 96 dpi)
+    maxWidth: 1100,
     margin: "0 auto",
     padding: "40px 48px",
   };
@@ -184,7 +184,7 @@ export default function InscriptionEtablissement() {
   return (
     <div style={{ minHeight: "100vh", background: "#303030", padding: "0 16px" }}>
       {/* Retour */}
-      <div style={{ maxWidth: 794, margin: "0 auto", paddingTop: 24, paddingBottom: 12 }}>
+      <div style={{ maxWidth: 1100, margin: "0 auto", paddingTop: 24, paddingBottom: 12 }}>
         <Link to={createPageUrl("Home")} style={{ display: "inline-flex", alignItems: "center", gap: 6, color: "#d1d5db", textDecoration: "none", fontSize: 15, fontWeight: 500 }}>
           <ArrowLeft style={{ width: 18, height: 18 }} /> Retour
         </Link>
