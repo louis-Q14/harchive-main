@@ -39,72 +39,7 @@
 [data-theme*="dark"] .text-yellow-700,
 [data-theme*="dark"] .text-yellow-800 { color: #facc15 !important; }
 
-/* Select customisé [data-harchive-select] */
-[data-theme*="dark"] [data-harchive-select] {
-  background: var(--ha-surface2) !important;
-  background-color: var(--ha-surface2) !important;
-  border: 0.5px solid var(--ha-border) !important;
-  border-radius: 0.5rem !important;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5) !important;
-  color: var(--ha-text) !important;
-  overflow: hidden !important;
-}
-[data-theme*="dark"] [data-harchive-select] [data-radix-select-viewport] {
-  background: var(--ha-surface2) !important;
-  background-color: var(--ha-surface2) !important;
-  border: none !important;
-}
-[data-theme*="dark"] [data-harchive-select] [role="option"] {
-  border-radius: 2px !important;
-  color: var(--ha-text) !important;
-}
-[data-theme*="dark"] [data-harchive-select] [role="option"]:hover,
-[data-theme*="dark"] [data-harchive-select] [role="option"][data-highlighted] {
-  background-color: var(--ha-surface3) !important;
-}
-
-/* Combobox popover */
-[data-theme*="dark"] html body [data-combobox-popover],
-html[data-theme*="dark"] body [data-combobox-popover] {
-  background: var(--ha-surface2) !important;
-  background-color: var(--ha-surface2) !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  border: 1px solid var(--ha-border) !important;
-  border-radius: 8px !important;
-  box-shadow: 0 8px 24px rgba(0,0,0,0.4) !important;
-  color: var(--ha-text) !important;
-}
-html[data-theme*="dark"] body [data-combobox-popover] input[type="search"],
-html[data-theme*="dark"] body [data-combobox-popover] input[type="text"] {
-  background: var(--ha-surface) !important;
-  border: 1px solid var(--ha-border) !important;
-  color: var(--ha-text) !important;
-}
-html[data-theme*="dark"] body [data-combobox-popover] [role="option"]:hover {
-  background: var(--ha-surface3) !important;
-  background-color: var(--ha-surface3) !important;
-}
-
-/* Fix fond blanc des items sélectionnés dans le combobox (pages publiques sans data-theme) */
-[data-combobox-popover] [role="option"],
-[data-combobox-popover] [cmdk-item] {
-  background: transparent !important;
-  background-color: transparent !important;
-  color: #e5e7eb !important;
-}
-[data-combobox-popover] [role="option"][data-selected="true"],
-[data-combobox-popover] [role="option"][aria-selected="true"],
-[data-combobox-popover] [cmdk-item][data-selected="true"] {
-  background: rgba(59, 130, 246, 0.15) !important;
-  background-color: rgba(59, 130, 246, 0.15) !important;
-  color: #e5e7eb !important;
-}
-[data-combobox-popover] [role="option"]:hover,
-[data-combobox-popover] [cmdk-item]:hover {
-  background: rgba(255, 255, 255, 0.06) !important;
-  background-color: rgba(255, 255, 255, 0.06) !important;
-}
+/* Listes déroulantes des champs : voir la section « LISTES DÉROULANTES » en fin de fichier */
 
 /* Dialogues glassmorphism en mode sombre */
 [data-theme*="dark"] [role="dialog"],
@@ -116,18 +51,6 @@ html[data-theme*="dark"] body [data-combobox-popover] [role="option"]:hover {
   -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
   border: 1.5px solid rgba(255, 255, 255, 0.12) !important;
   color: #ffffff !important;
-}
-
-/* Exception: combobox popover doit avoir fond solide, sans transparence */
-[data-combobox-popover][role="dialog"],
-[data-combobox-popover] {
-  background: #2d2d2d !important;
-  background-color: #2d2d2d !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  border: 1px solid #5a5a5a !important;
-  box-shadow: 0 8px 32px rgba(0,0,0,0.6) !important;
-  border-radius: 10px !important;
 }
 
 [data-radix-popper-content-wrapper] {
@@ -182,7 +105,7 @@ html[data-theme*="dark"] body [data-radix-dialog-content] input::placeholder {
 }
 html[data-theme*="dark"] body [role="dialog"] label,
 html[data-theme*="dark"] body [data-radix-dialog-content] label { color: #c0c0c0 !important; }
-html[data-theme*="dark"] body [role="dialog"] span,
+html[data-theme*="dark"] body [role="dialog"]:not([data-combobox-popover]) span,
 html[data-theme*="dark"] body [data-radix-dialog-content] span { color: #e0e0e0 !important; }
 
 /* Select options en mode sombre */
@@ -195,4 +118,128 @@ html[data-theme*="dark"] body [data-radix-dialog-content] span { color: #e0e0e0 
 [data-theme*="dark"] [data-radix-collection-item]:hover,
 [data-theme*="dark"] [data-highlighted] {
   background-color: var(--ha-surface3) !important;
+}
+
+/* ================================================================
+   LISTES DÉROULANTES DES CHAMPS — style unique, tous thèmes et navigateurs
+   Modèle : liste des établissements (InscriptionEtablissement).
+   [data-combobox-popover] : listes avec recherche (Popover + Command, ComboSelect)
+   [data-harchive-select]  : composant Select (components/ui/select.jsx)
+   Sélecteurs renforcés (html:root body + attribut doublé) pour passer
+   devant les règles [data-theme*="dark"/"light"] de ce fichier et de Layout.jsx.
+   ================================================================ */
+html:root body [data-combobox-popover][data-combobox-popover],
+html:root body [data-harchive-select][data-harchive-select] {
+  background: #2d2d2d !important;
+  background-color: #2d2d2d !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid #5a5a5a !important;
+  border-radius: 10px !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6) !important;
+  color: #e5e7eb !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+html:root body [data-harchive-select][data-harchive-select] [data-radix-select-viewport],
+html:root body [data-combobox-popover][data-combobox-popover] [cmdk-root] {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+}
+
+/* Champ de recherche */
+html:root body [data-combobox-popover][data-combobox-popover] [cmdk-input-wrapper] {
+  background: #3a3a3a !important;
+  border: none !important;
+  border-bottom: 1px solid #5a5a5a !important;
+  border-radius: 0 !important;
+  padding: 0 14px !important;
+}
+html:root body [data-combobox-popover][data-combobox-popover] [cmdk-input-wrapper] svg {
+  color: #9ca3af !important;
+}
+html:root body [data-combobox-popover][data-combobox-popover] input {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: #e5e7eb !important;
+  font-size: 14px !important;
+  outline: none !important;
+}
+html:root body [data-combobox-popover][data-combobox-popover] input::placeholder {
+  color: #9ca3af !important;
+}
+
+/* Lignes */
+html:root body [data-combobox-popover][data-combobox-popover] [cmdk-group] {
+  padding: 0 !important;
+}
+html:root body [data-combobox-popover][data-combobox-popover] [cmdk-item],
+html:root body [data-combobox-popover][data-combobox-popover] [role="option"],
+html:root body [data-harchive-select][data-harchive-select] [role="option"] {
+  background: transparent !important;
+  background-color: transparent !important;
+  color: #e5e7eb !important;
+  border-radius: 0 !important;
+  border-bottom: 1px solid #5a5a5a !important;
+  cursor: pointer !important;
+  font-size: 14px !important;
+}
+html:root body [data-combobox-popover][data-combobox-popover] [cmdk-item]:last-child,
+html:root body [data-harchive-select][data-harchive-select] [role="option"]:last-child {
+  border-bottom: none !important;
+}
+
+/* Ligne active (clavier ou souris) et valeur choisie : surbrillance bleue */
+html:root body [data-combobox-popover][data-combobox-popover] [cmdk-item][data-selected="true"],
+html:root body [data-combobox-popover][data-combobox-popover] [role="option"][aria-selected="true"],
+html:root body [data-harchive-select][data-harchive-select] [role="option"][data-highlighted],
+html:root body [data-harchive-select][data-harchive-select] [role="option"][data-state="checked"] {
+  background: rgba(59, 130, 246, 0.15) !important;
+  background-color: rgba(59, 130, 246, 0.15) !important;
+  color: #e5e7eb !important;
+}
+/* Petites listes sans recherche (boutons directs dans le popover) */
+html:root body [data-combobox-popover][data-combobox-popover] > button:hover {
+  background: rgba(59, 130, 246, 0.15) !important;
+  background-color: rgba(59, 130, 246, 0.15) !important;
+}
+html:root body [data-combobox-popover][data-combobox-popover] > button:last-child {
+  border-bottom: none !important;
+}
+html:root body [data-combobox-popover][data-combobox-popover] [cmdk-item][data-disabled="true"],
+html:root body [data-harchive-select][data-harchive-select] [role="option"][data-disabled] {
+  opacity: 0.5 !important;
+  cursor: not-allowed !important;
+}
+html:root body [data-harchive-select][data-harchive-select] [role="option"] svg {
+  color: #3b82f6 !important;
+}
+html:root body [data-combobox-popover][data-combobox-popover] [cmdk-empty] {
+  color: #a0a0a0 !important;
+}
+
+/* Barre de défilement identique dans tous les navigateurs */
+html:root body [data-combobox-popover] [cmdk-list],
+html:root body [data-harchive-select] [data-radix-select-viewport] {
+  scrollbar-width: thin;
+  scrollbar-color: #5a5a5a transparent;
+}
+html:root body [data-combobox-popover] [cmdk-list]::-webkit-scrollbar,
+html:root body [data-harchive-select] [data-radix-select-viewport]::-webkit-scrollbar {
+  width: 8px;
+}
+html:root body [data-combobox-popover] [cmdk-list]::-webkit-scrollbar-track,
+html:root body [data-harchive-select] [data-radix-select-viewport]::-webkit-scrollbar-track {
+  background: transparent;
+}
+html:root body [data-combobox-popover] [cmdk-list]::-webkit-scrollbar-thumb,
+html:root body [data-harchive-select] [data-radix-select-viewport]::-webkit-scrollbar-thumb {
+  background: #5a5a5a;
+  border-radius: 4px;
 }

@@ -7,6 +7,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
 import { Input } from "@/components/ui/input";
+import { ComboSelect } from "@/components/ui/combo-select";
 import { ArrowLeft, ArrowRight, CheckCircle, Loader2, Check, ChevronsUpDown, Paperclip, Lock, AlertCircle, GraduationCap, User, BookOpen, Info } from "lucide-react";
 import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
@@ -636,91 +637,95 @@ export default function Inscription() {
                   <>
                     <div style={{ marginBottom: 16 }}>
                       <div style={labelStyle}>Faculté {formData.type_utilisateur === "etudiant" && <span style={{ color: "#dc2626" }}>*</span>}</div>
-                      <select
+                      <ComboSelect
                         value={formData.faculte_id}
-                        onChange={(e) => {
-                          const fac = facultes.find(f => f.id === e.target.value);
-                          handleChange("faculte_id", e.target.value);
+                        onValueChange={(v) => {
+                          const fac = facultes.find(f => f.id === v);
+                          handleChange("faculte_id", v);
                           handleChange("faculte", fac?.nom || "");
                           handleChange("departement", ""); handleChange("departement_id", "");
                           handleChange("orientation", ""); handleChange("orientation_id", "");
                           handleChange("option", ""); handleChange("option_id", "");
                           handleChange("classe", "");
                         }}
+                        options={facultes.map(f => ({ value: f.id, label: f.nom }))}
+                        placeholder="Sélectionnez une faculté"
+                        searchPlaceholder="Rechercher une faculté..."
                         style={nativeSelectStyle}
-                      >
-                        <option value="">Sélectionnez une faculté</option>
-                        {facultes.map(f => <option key={f.id} value={f.id}>{f.nom}</option>)}
-                      </select>
+                      />
                     </div>
 
                     {formData.faculte_id && (
                       <div style={{ marginBottom: 16 }}>
                         <div style={labelStyle}>Département {formData.type_utilisateur === "etudiant" && <span style={{ color: "#dc2626" }}>*</span>}</div>
-                        <select
+                        <ComboSelect
                           value={formData.departement_id}
-                          onChange={(e) => {
-                            const dept = departements.find(d => d.id === e.target.value);
-                            handleChange("departement_id", e.target.value);
+                          onValueChange={(v) => {
+                            const dept = departements.find(d => d.id === v);
+                            handleChange("departement_id", v);
                             handleChange("departement", dept?.nom || "");
                             handleChange("orientation", ""); handleChange("orientation_id", "");
                             handleChange("option", ""); handleChange("option_id", "");
                             handleChange("classe", "");
                           }}
+                          options={departements.map(d => ({ value: d.id, label: d.nom }))}
+                          placeholder="Sélectionnez un département"
+                          searchPlaceholder="Rechercher un département..."
                           style={nativeSelectStyle}
-                        >
-                          <option value="">Sélectionnez un département</option>
-                          {departements.map(d => <option key={d.id} value={d.id}>{d.nom}</option>)}
-                        </select>
+                        />
                       </div>
                     )}
 
                     {formData.departement_id && orientations.length > 0 && (
                       <div style={{ marginBottom: 16 }}>
                         <div style={labelStyle}>Orientation</div>
-                        <select
+                        <ComboSelect
                           value={formData.orientation_id}
-                          onChange={(e) => {
-                            const o = orientations.find(x => x.id === e.target.value);
-                            handleChange("orientation_id", e.target.value);
+                          onValueChange={(v) => {
+                            const o = orientations.find(x => x.id === v);
+                            handleChange("orientation_id", v);
                             handleChange("orientation", o?.nom || "");
                             handleChange("option", ""); handleChange("option_id", "");
                             handleChange("classe", "");
                           }}
+                          options={[{ value: "", label: "Aucune orientation (optionnel)" }, ...orientations.map(o => ({ value: o.id, label: o.nom }))]}
+                          placeholder="Aucune orientation (optionnel)"
+                          searchPlaceholder="Rechercher une orientation..."
                           style={nativeSelectStyle}
-                        >
-                          <option value="">Aucune orientation (optionnel)</option>
-                          {orientations.map(o => <option key={o.id} value={o.id}>{o.nom}</option>)}
-                        </select>
+                        />
                       </div>
                     )}
 
                     {formData.departement_id && options.length > 0 && (
                       <div style={{ marginBottom: 16 }}>
                         <div style={labelStyle}>Option</div>
-                        <select
+                        <ComboSelect
                           value={formData.option_id}
-                          onChange={(e) => {
-                            const o = options.find(x => x.id === e.target.value);
-                            handleChange("option_id", e.target.value);
+                          onValueChange={(v) => {
+                            const o = options.find(x => x.id === v);
+                            handleChange("option_id", v);
                             handleChange("option", o?.nom || "");
                             handleChange("classe", "");
                           }}
+                          options={[{ value: "", label: "Aucune option (optionnel)" }, ...options.map(o => ({ value: o.id, label: o.nom }))]}
+                          placeholder="Aucune option (optionnel)"
+                          searchPlaceholder="Rechercher une option..."
                           style={nativeSelectStyle}
-                        >
-                          <option value="">Aucune option (optionnel)</option>
-                          {options.map(o => <option key={o.id} value={o.id}>{o.nom}</option>)}
-                        </select>
+                        />
                       </div>
                     )}
 
                     {formData.departement_id && formData.type_utilisateur === "etudiant" && promotions.length > 0 && (
                       <div style={{ marginBottom: 16 }}>
                         <div style={labelStyle}>Promotion <span style={{ color: "#dc2626" }}>*</span></div>
-                        <select value={formData.classe} onChange={(e) => handleChange("classe", e.target.value)} style={nativeSelectStyle}>
-                          <option value="">Sélectionnez votre promotion</option>
-                          {promotions.map(p => <option key={p.id} value={p.nom}>{p.nom}</option>)}
-                        </select>
+                        <ComboSelect
+                          value={formData.classe}
+                          onValueChange={(v) => handleChange("classe", v)}
+                          options={promotions.map(p => ({ value: p.nom, label: p.nom }))}
+                          placeholder="Sélectionnez votre promotion"
+                          searchPlaceholder="Rechercher une promotion..."
+                          style={nativeSelectStyle}
+                        />
                       </div>
                     )}
                   </>

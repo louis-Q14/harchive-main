@@ -4,6 +4,7 @@ import { apiClient } from "@/api/httpClient";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { ComboSelect } from "@/components/ui/combo-select";
 import { Badge } from "@/components/ui/badge";
 import {
   Shield, Search, Trash2, Loader2, AlertCircle, MessageCircle, Heart, Eye,
@@ -391,42 +392,45 @@ export default function Moderation() {
             />
           </div>
           {activeTab === "publications" && (
-            <select
+            <ComboSelect
               value={filterVisibility}
-              onChange={(e) => setFilterVisibility(e.target.value)}
+              onValueChange={setFilterVisibility}
+              options={[
+                { value: "all", label: "Toutes les visibilités" },
+                { value: "publique", label: "Public" },
+                { value: "etablissement", label: "Établissement" },
+                { value: "classe", label: "Classe" },
+              ]}
               className="rounded-lg px-3 py-2 text-sm bg-white/5 border border-white/10 text-gray-300"
-              style={CG}
-            >
-              <option value="all">Toutes les visibilités</option>
-              <option value="publique">Public</option>
-              <option value="etablissement">Établissement</option>
-              <option value="classe">Classe</option>
-            </select>
+              style={{ ...CG, width: "auto", minWidth: 200 }}
+            />
           )}
           {(activeTab === "shorts") && (
-            <select
+            <ComboSelect
               value={filterStatus}
-              onChange={(e) => setFilterStatus(e.target.value)}
+              onValueChange={setFilterStatus}
+              options={[
+                { value: "all", label: "Tous les statuts" },
+                { value: "published", label: "Publiés" },
+                { value: "processing", label: "En traitement" },
+                { value: "deleted", label: "Supprimés" },
+              ]}
               className="rounded-lg px-3 py-2 text-sm bg-white/5 border border-white/10 text-gray-300"
-              style={CG}
-            >
-              <option value="all">Tous les statuts</option>
-              <option value="published">Publiés</option>
-              <option value="processing">En traitement</option>
-              <option value="deleted">Supprimés</option>
-            </select>
+              style={{ ...CG, width: "auto", minWidth: 200 }}
+            />
           )}
           {(activeTab === "lives") && (
-            <select
+            <ComboSelect
               value={filterStatus}
-              onChange={(e) => setFilterStatus(e.target.value)}
+              onValueChange={setFilterStatus}
+              options={[
+                { value: "all", label: "Tous les statuts" },
+                { value: "live", label: "En direct" },
+                { value: "ended", label: "Terminés" },
+              ]}
               className="rounded-lg px-3 py-2 text-sm bg-white/5 border border-white/10 text-gray-300"
-              style={CG}
-            >
-              <option value="all">Tous les statuts</option>
-              <option value="live">En direct</option>
-              <option value="ended">Terminés</option>
-            </select>
+              style={{ ...CG, width: "auto", minWidth: 200 }}
+            />
           )}
         </div>
 
