@@ -26,7 +26,8 @@ Client (navigateur)
 Easypanel récupère le code depuis GitHub (`louis-Q14/harchive-main`, branche `master`).
 
 1. Commiter et pousser sur `master`.
-2. Easypanel reconstruit et redéploie les services (sinon : bouton **Deploy** du service dans Easypanel).
+2. Dans Easypanel, cliquer **Deploy** sur le service modifié (`harchive` pour le frontend,
+   `harchive-api` pour le backend). Le push seul ne redéploie pas.
 3. Vérifier https://harchive.net.
 
 Pour tester le build en local avant de pousser :
