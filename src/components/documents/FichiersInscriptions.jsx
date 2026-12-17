@@ -738,7 +738,7 @@ export default function FichiersInscriptions({ user, onBack, roleFilter = "etudi
               <span style={CG} className="text-sm">{displayData?.type_utilisateur === 'professeur' ? "Formulaire d'affectation" : "Formulaire d'inscription"} — {viewingFiche.etudiant_nom || viewingFiche.nom}</span>
             </span>
           }
-          maxWidth="max-w-2xl"
+          maxWidth="max-w-[794px]" /* largeur A4 : 210 mm à 96 dpi */
           resizable={false}
         >
           <DraggableDialogBody>
