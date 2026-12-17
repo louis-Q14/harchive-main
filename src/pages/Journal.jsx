@@ -234,7 +234,7 @@ export default function Journal() {
 
   return (
     <div className="py-8 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-4xl mx-auto">
+      <div className="max-w-[1100px] mx-auto">
         {/* En-tête */}
         <div className="text-center mb-6">
           <p className="text-sm mb-5" style={{ color: 'var(--ha-text-muted)' }}>
