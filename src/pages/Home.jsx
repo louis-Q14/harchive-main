@@ -281,7 +281,7 @@ export default function Home() {
           </div>
 
           {/* Onglets d'inscription */}
-          <div className="grid md:grid-cols-3 gap-4 max-w-4xl mx-auto mb-8">
+          <div className="grid md:grid-cols-3 gap-4 max-w-6xl mx-auto mb-8">
             <Card style={{backgroundColor: 'var(--ha-surface)', borderColor: 'var(--ha-border)'}} className="shadow-md hover:shadow-lg transition-all">
               <CardContent className="pt-6 pb-6 text-center">
                 <div className="w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3 text-white" style={{backgroundColor: '#555555'}}>
@@ -329,7 +329,7 @@ export default function Home() {
           </div>
 
           {/* Fil d'actualités public */}
-          <div className="max-w-4xl mx-auto mt-12 mb-4">
+          <div className="max-w-6xl mx-auto mt-12 mb-4">
             <div className="flex items-center justify-center gap-3 mb-4">
               <Globe className="w-6 h-6 text-white" />
               <h3 className="text-2xl font-bold text-white">Journal communautaire</h3>
@@ -390,7 +390,7 @@ export default function Home() {
           </div>
 
           {/* Features */}
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-6 max-w-6xl mx-auto mt-16">
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-6 max-w-7xl mx-auto mt-16">
             {features.map((f, i) => (
               <div
                 key={i}
