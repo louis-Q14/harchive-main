@@ -1,117 +1,71 @@
-# Déploiement HARCHIVE — Guide de production
+# Déploiement HARCHIVE — Production
+
+Production : **https://harchive.net** (`www.harchive.net` redirige vers `harchive.net`).
+Hébergement : serveur `187.124.54.26`, géré par **Easypanel** (projet `harchive`).
 
 ## Architecture
 
 ```
 Client (navigateur)
   │
-  └─► Nginx (port 80/443)
-        ├── /api/*    → proxy vers backend Node.js (port 3201)
-        ├── /uploads/* → proxy vers backend Node.js (port 3201)
-        └── /*        → fichiers statiques (dist/)
+  └─► Traefik d'Easypanel (ports 80/443, certificats Let's Encrypt)
+        ├── harchive.net      → service harchive (Caddy, port 80)
+        │                         ├── /api/* → service harchive-api (Node.js, port 3000)
+        │                         └── /*     → frontend statique (dist/)
+        └── www.harchive.net  → redirection 301 vers https://harchive.net
 ```
 
-## 1. Build du frontend
+| Service Easypanel | Rôle | Build |
+|---|---|---|
+| `harchive` | Frontend Vite servi par Caddy | `Dockerfile` + `Caddyfile` à la racine |
+| `harchive-api` | Backend Node.js | dossier `backend/` |
+| `mysql` | Base de données | service MySQL d'Easypanel |
+
+## Mettre en production
+
+Easypanel récupère le code depuis GitHub (`louis-Q14/harchive-main`, branche `master`).
+
+1. Commiter et pousser sur `master`.
+2. Easypanel reconstruit et redéploie les services (sinon : bouton **Deploy** du service dans Easypanel).
+3. Vérifier https://harchive.net.
+
+Pour tester le build en local avant de pousser :
 
 ```bash
 npm install
-npx vite build          # → produit le dossier dist/
+npm run build          # doit se terminer sans erreur
 ```
 
-## 2. Configuration backend
+## Variables d'environnement
 
-```bash
-cd backend
-cp .env.example .env
-# Remplir TOUTES les variables (JWT_SECRET, MYSQL_PASSWORD, etc.)
-# Mettre NODE_ENV=production
-npm install --production
-node src/server.js
-```
+Elles se règlent dans Easypanel, onglet **Environment** de chaque service (pas dans le repo).
+Le modèle est `backend/.env.example`.
 
-Utiliser **pm2** pour la gestion de processus :
-```bash
-npm install -g pm2
-pm2 start src/server.js --name harchive-api
-pm2 save
-pm2 startup
-```
+`harchive-api` : `NODE_ENV=production`, `PORT=3000`, `CORS_ORIGIN=https://harchive.net`,
+`MYSQL_*`, `JWT_SECRET`, etc.
 
-## 3. Configuration Nginx
+## Domaines et HTTPS
 
-```nginx
-server {
-    listen 80;
-    server_name votre-domaine.com;
+- `harchive.net` est déclaré dans Easypanel (service `harchive`, onglet **Domains**).
+- `www.harchive.net` n'est **pas** déclaré dans Easypanel : il est géré par
+  [deploy/traefik/harchive-www.yaml](deploy/traefik/harchive-www.yaml), copié sur le serveur dans
+  `/etc/easypanel/traefik/config/harchive-www.yaml`. Traefik le recharge tout seul.
 
-    # Redirection HTTPS
-    return 301 https://$host$request_uri;
-}
+  ```bash
+  scp deploy/traefik/harchive-www.yaml root@187.124.54.26:/etc/easypanel/traefik/config/
+  ```
 
-server {
-    listen 443 ssl http2;
-    server_name votre-domaine.com;
+  Si un jour `www.harchive.net` est ajouté directement dans Easypanel, supprimer d'abord ce fichier
+  sur le serveur pour éviter deux routes sur le même domaine.
 
-    ssl_certificate     /etc/letsencrypt/live/votre-domaine.com/fullchain.pem;
-    ssl_certificate_key /etc/letsencrypt/live/votre-domaine.com/privkey.pem;
+Le site envoie HSTS : un domaine sans certificat valide est bloqué par le navigateur, sans contournement possible.
 
-    # Frontend (fichiers statiques Vite)
-    root /var/www/harchive/dist;
-    index index.html;
+## Checklist avant mise en production
 
-    # API backend
-    location /api/ {
-        proxy_pass http://127.0.0.1:3201;
-        proxy_http_version 1.1;
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto $scheme;
-        proxy_read_timeout 300s;
-        client_max_body_size 50M;
-    }
-
-    # Uploads (fichiers téléchargés)
-    location /uploads/ {
-        proxy_pass http://127.0.0.1:3201;
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto $scheme;
-    }
-
-    # SPA fallback — toutes les routes frontend
-    location / {
-        try_files $uri $uri/ /index.html;
-    }
-}
-```
-
-## 4. Certificat SSL (Let's Encrypt)
-
-```bash
-sudo apt install certbot python3-certbot-nginx
-sudo certbot --nginx -d votre-domaine.com
-```
-
-## 5. MySQL en production
-
-```sql
--- Créer un utilisateur dédié avec mot de passe fort
-CREATE USER 'harchive'@'localhost' IDENTIFIED BY '<mot-de-passe-fort>';
-GRANT ALL PRIVILEGES ON harchive.* TO 'harchive'@'localhost';
-FLUSH PRIVILEGES;
-```
-
-## 6. Checklist pré-déploiement
-
-- [ ] `NODE_ENV=production` dans backend/.env
+- [ ] `npm run build` se termine sans erreur
 - [ ] `JWT_SECRET` est une clé aléatoire de 64+ octets
 - [ ] `MYSQL_PASSWORD` est un mot de passe fort (pas celui de dev)
-- [ ] `CORS_ORIGIN` pointe vers le domaine de production
+- [ ] `CORS_ORIGIN=https://harchive.net`
 - [ ] `ADMIN_SEED_PASSWORD` et `SUPERADMIN_SEED_PASSWORD` sont renouvelés
 - [ ] `npm audit` ne montre aucune vulnérabilité critique
-- [ ] Le build frontend (`npx vite build`) se termine sans erreur
-- [ ] Nginx est configuré avec HTTPS
-- [ ] pm2 gère le processus backend
-- [ ] Les uploads sont sur un volume persistant (pas effacé au redéploiement)
+- [ ] Les uploads sont sur un volume persistant (volume `harchive-api` dans Easypanel)

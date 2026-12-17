@@ -10,8 +10,7 @@
     "build": "vite build",
     "lint": "eslint .",
     "typecheck": "tsc -p ./jsconfig.json",
-    "preview": "vite preview",
-    "deploy": "powershell -ExecutionPolicy Bypass -File deploy/deploy.ps1"
+    "preview": "vite preview"
   },
   "dependencies": {
     "@base44/sdk": "^0.8.0",
